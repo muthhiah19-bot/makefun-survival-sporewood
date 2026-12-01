@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPOREWOOD — survive the glowing forest</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div id="hud-top">
+      <div id="day-box"><span id="day-label">DAY 1</span><span id="phase-label">MORNING</span></div>
+      <div id="clock"><div id="clock-fill"></div><span id="clock-sun">&#9788;</span></div>
+      <div id="vitals">
+        <div class="vital"><span class="vital-name">HEALTH</span><div class="bar"><div id="hp-fill" class="bar-fill hp"></div></div><span id="hp-num">100</span></div>
+        <div class="vital"><span class="vital-name">HUNGER</span><div class="bar"><div id="hunger-fill" class="bar-fill hunger"></div></div><span id="hunger-num">100</span></div>
+      </div>
+    </div>
+    <div id="hud-bottom">
+      <div id="inventory">
+        <div class="slot" id="slot-mushroom"><span class="slot-icon">&#127812;</span><span class="slot-name">Shroom</span><span class="slot-count" id="count-mushroom">0</span></div>
+        <div class="slot" id="slot-wood"><span class="slot-icon">&#127795;</span><span class="slot-name">Wood</span><span class="slot-count" id="count-wood">0</span></div>
+        <div class="slot" id="slot-stone"><span class="slot-icon">&#9670;</span><span class="slot-name">Stone</span><span class="slot-count" id="count-stone">0</span></div>
+        <div class="slot" id="slot-meal"><span class="slot-icon">&#127869;</span><span class="slot-name">Meal</span><span class="slot-count" id="count-meal">0</span></div>
+      </div>
+      <div id="craft-bar">
+        <button class="craft-btn" id="craft-meal"><b>1</b> Cook meal <span class="cost">1 shroom + 1 wood</span></button>
+        <button class="craft-btn" id="craft-lantern"><b>2</b> Spore lantern <span class="cost">2 wood + 1 stone</span></button>
+        <button class="craft-btn" id="craft-fence"><b>3</b> Thorn fence <span class="cost">3 wood</span></button>
+        <button class="craft-btn" id="craft-eat"><b>4</b> Eat meal <span class="cost">+45 hunger</span></button>
+      </div>
+    </div>
+    <div id="prompt"></div>
+    <div id="message"></div>
+    <div id="hint">WASD move &nbsp;·&nbsp; E gather &nbsp;·&nbsp; Click swing axe &nbsp;·&nbsp; 1–4 craft &amp; eat &nbsp;·&nbsp; Q craft help</div>
+  </div>
+  <div id="title-screen" class="overlay">
+    <h1>SPOREWOOD</h1>
+    <p class="tagline">A lone forager. A glowing forest. Five nights to live through.</p>
+    <p class="rules">Gather shrooms, wood and stone by day. Cook meals, raise spore lanterns and thorn fences before dark — the spore-wolves hunt at night, and only lantern light keeps them back. Survive to the dawn of day 6.</p>
+    <button id="start-btn">ENTER THE FOREST</button>
+    <p class="controls">WASD / arrows — move &nbsp;·&nbsp; E — gather &nbsp;·&nbsp; Mouse click — swing axe &nbsp;·&nbsp; 1–4 — craft &amp; eat</p>
+  </div>
+  <div id="end-screen" class="overlay hidden">
+    <h1 id="end-title">THE FOREST KEEPS YOU</h1>
+    <p id="end-text"></p>
+    <p id="end-score"></p>
+    <button id="restart-btn">FORAGE AGAIN (R)</button>
+  </div>
+  <div id="help-screen" class="overlay hidden">
+    <h1>FIELD GUIDE</h1>
+    <p class="rules">Shrooms feed you — cook one with wood into a meal (key 1) and eat it (key 4) before hunger eats your health. Wood comes from the great spore-trees, stone from grey boulders. A spore lantern (key 2) burns with cold light wolves will not enter; a thorn fence (key 3) blocks their path. Rain makes shrooms sprout faster. At dawn the wolves melt back into the dark.</p>
+    <button id="help-close">BACK TO THE FOREST</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
